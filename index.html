@@ -1,0 +1,2066 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TBA Express: seguimiento simple y claro para tus envíos internacionales en Latinoamérica.">
+  <meta name="theme-color" content="#073b4c">
+  <title>TBA Express | Seguimiento de envíos</title>
+  <style>
+    :root {
+      --navy-950: #062b35;
+      --navy-900: #073b4c;
+      --navy-800: #0c5263;
+      --teal: #0a8f8d;
+      --teal-bright: #18b6a8;
+      --yellow: #ffc857;
+      --yellow-soft: #fff2bf;
+      --sky: #dff4f2;
+      --cream: #f7f8f4;
+      --paper: #ffffff;
+      --ink: #183b44;
+      --muted: #6b7e83;
+      --line: #dce8e7;
+      --success: #2e9f6e;
+      --warning: #d27b24;
+      --danger: #c95e58;
+      --shadow: 0 22px 60px rgba(7, 59, 76, .12);
+      --shadow-soft: 0 10px 30px rgba(7, 59, 76, .08);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --radius-sm: 12px;
+      --max-width: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      z-index: 100;
+      padding: 10px 14px;
+      color: var(--navy-950);
+      background: var(--yellow);
+      border-radius: 8px;
+      transform: translateY(-160%);
+      transition: transform .2s ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .container {
+      width: min(calc(100% - 40px), var(--max-width));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--teal);
+      font-size: .74rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      margin: 0;
+      color: var(--navy-950);
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      letter-spacing: -.055em;
+      line-height: 1.06;
+    }
+
+    .section-copy {
+      max-width: 650px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, .94);
+      border-bottom: 1px solid rgba(220, 232, 231, .72);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav-shell {
+      display: flex;
+      min-height: 78px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--navy-950);
+      font-weight: 900;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 39px;
+      height: 39px;
+      place-items: center;
+      color: var(--navy-950);
+      background: var(--yellow);
+      border-radius: 12px 12px 12px 4px;
+      box-shadow: 6px 6px 0 var(--teal);
+      transform: rotate(-5deg);
+    }
+
+    .brand-mark svg {
+      width: 23px;
+      height: 23px;
+      transform: rotate(5deg);
+    }
+
+    .brand-copy {
+      display: grid;
+      line-height: .95;
+    }
+
+    .brand-copy strong {
+      font-size: 1.18rem;
+      letter-spacing: -.04em;
+    }
+
+    .brand-copy span {
+      margin-top: 4px;
+      color: var(--teal);
+      font-size: .56rem;
+      font-weight: 900;
+      letter-spacing: .26em;
+      text-transform: uppercase;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .main-nav a {
+      position: relative;
+      padding: 8px 0;
+    }
+
+    .main-nav a::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      content: "";
+      background: var(--teal);
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .2s ease;
+    }
+
+    .main-nav a:hover,
+    .main-nav a.is-active {
+      color: var(--navy-900);
+    }
+
+    .main-nav a:hover::after,
+    .main-nav a.is-active::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 17px;
+      color: var(--navy-950) !important;
+      background: var(--yellow);
+      border-radius: 10px;
+      box-shadow: 0 8px 18px rgba(255, 200, 87, .24);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .nav-cta::after {
+      display: none;
+    }
+
+    .nav-cta:hover {
+      box-shadow: 0 12px 24px rgba(255, 200, 87, .34);
+      transform: translateY(-2px);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      color: var(--navy-950);
+      background: var(--cream);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+
+    .menu-toggle span,
+    .menu-toggle::before,
+    .menu-toggle::after {
+      display: block;
+      width: 18px;
+      height: 2px;
+      margin: 4px auto;
+      content: "";
+      background: currentColor;
+      border-radius: 4px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: white;
+      background:
+        radial-gradient(circle at 88% 14%, rgba(24, 182, 168, .28), transparent 28%),
+        linear-gradient(135deg, var(--navy-950), var(--navy-900) 58%, #0d6d78);
+    }
+
+    .hero::before {
+      position: absolute;
+      top: -120px;
+      right: -90px;
+      width: 360px;
+      height: 360px;
+      content: "";
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 35px rgba(255,255,255,.035), 0 0 0 70px rgba(255,255,255,.025);
+    }
+
+    .hero-shell {
+      display: grid;
+      min-height: 610px;
+      align-items: center;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      gap: 48px;
+      padding: 70px 0 84px;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero .eyebrow {
+      color: var(--yellow);
+    }
+
+    .hero h1 {
+      max-width: 610px;
+      margin: 0;
+      font-size: clamp(3rem, 6.4vw, 5.75rem);
+      letter-spacing: -.075em;
+      line-height: .94;
+    }
+
+    .hero h1 span {
+      color: var(--yellow);
+    }
+
+    .hero-description {
+      max-width: 500px;
+      margin: 28px 0 0;
+      color: rgba(255,255,255,.8);
+      font-size: 1.14rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button-primary,
+    .button-secondary {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 20px;
+      border-radius: 11px;
+      font-size: .92rem;
+      font-weight: 800;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .button-primary {
+      color: var(--navy-950);
+      background: var(--yellow);
+      box-shadow: 0 12px 26px rgba(255, 200, 87, .22);
+    }
+
+    .button-secondary {
+      color: white;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.22);
+    }
+
+    .button-primary:hover,
+    .button-secondary:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary:hover {
+      box-shadow: 0 16px 30px rgba(255, 200, 87, .32);
+    }
+
+    .button-secondary:hover {
+      background: rgba(255,255,255,.14);
+    }
+
+    .hero-microcopy {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 38px;
+      color: rgba(255,255,255,.64);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    .hero-microcopy span {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-microcopy span::before {
+      width: 7px;
+      height: 7px;
+      content: "";
+      background: var(--teal-bright);
+      border-radius: 50%;
+      box-shadow: 0 0 0 5px rgba(24,182,168,.12);
+    }
+
+    .route-visual {
+      position: relative;
+      min-height: 458px;
+      isolation: isolate;
+    }
+
+    .route-visual::before {
+      position: absolute;
+      inset: 30px 0 5px 35px;
+      z-index: -2;
+      content: "";
+      background:
+        linear-gradient(115deg, transparent 47%, rgba(255,255,255,.08) 47.2%, transparent 47.8%),
+        linear-gradient(24deg, transparent 55%, rgba(255,255,255,.07) 55.2%, transparent 55.8%),
+        radial-gradient(circle at 45% 55%, rgba(24, 182, 168, .28), transparent 45%);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 38% 18% 35% 24%;
+      transform: rotate(-4deg);
+    }
+
+    .route-path {
+      position: absolute;
+      top: 16%;
+      right: 4%;
+      bottom: 17%;
+      left: 7%;
+      z-index: -1;
+      border: 1.5px dashed rgba(255, 200, 87, .58);
+      border-color: rgba(255, 200, 87, .65) transparent transparent rgba(255, 200, 87, .65);
+      border-radius: 50%;
+      transform: rotate(-14deg);
+    }
+
+    .route-path::before,
+    .route-path::after {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      content: "";
+      background: var(--yellow);
+      border: 3px solid var(--navy-900);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(255,200,87,.18);
+    }
+
+    .route-path::before {
+      top: -6px;
+      left: -5px;
+    }
+
+    .route-path::after {
+      right: -5px;
+      bottom: 6px;
+    }
+
+    .transport-card {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      color: var(--navy-950);
+      background: var(--paper);
+      border: 1px solid rgba(255,255,255,.55);
+      box-shadow: 0 22px 34px rgba(0,0,0,.18);
+    }
+
+    .transport-card svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .transport-card::after {
+      position: absolute;
+      right: 12px;
+      bottom: 10px;
+      padding: 4px 7px;
+      color: var(--navy-900);
+      background: var(--yellow);
+      border-radius: 4px;
+      font-size: .6rem;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .transport-card.plane {
+      top: 16px;
+      right: 2px;
+      width: 198px;
+      height: 130px;
+      padding: 20px;
+      border-radius: 24px;
+      transform: rotate(5deg);
+    }
+
+    .transport-card.plane::after {
+      content: "Avião";
+    }
+
+    .transport-card.ship {
+      right: 7%;
+      bottom: 12px;
+      width: 230px;
+      height: 152px;
+      padding: 14px;
+      border-radius: 26px;
+      transform: rotate(-4deg);
+    }
+
+    .transport-card.ship::after {
+      content: "Navio";
+    }
+
+    .transport-card.truck {
+      bottom: 31px;
+      left: 0;
+      width: min(320px, 63%);
+      height: 230px;
+      padding: 15px;
+      background: var(--yellow);
+      border-color: rgba(255,255,255,.32);
+      border-radius: 28px;
+      transform: rotate(-3deg);
+    }
+
+    .transport-card.truck::after {
+      content: "Caminhão";
+    }
+
+    .visual-caption {
+      position: absolute;
+      top: 5px;
+      left: 0;
+      max-width: 200px;
+      color: rgba(255,255,255,.52);
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      line-height: 1.4;
+      text-align: right;
+      text-transform: uppercase;
+    }
+
+    .tracking-section {
+      position: relative;
+      padding: 90px 0 104px;
+      background: var(--cream);
+    }
+
+    .tracking-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
+      align-items: start;
+      gap: 52px;
+    }
+
+    .tracking-intro {
+      padding-top: 12px;
+    }
+
+    .tracking-intro .section-title {
+      max-width: 380px;
+    }
+
+    .tracking-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      margin-top: 28px;
+      padding: 15px 16px;
+      color: var(--navy-800);
+      background: rgba(223,244,242,.74);
+      border: 1px solid rgba(10,143,141,.14);
+      border-radius: 13px;
+      font-size: .84rem;
+    }
+
+    .tracking-note svg {
+      flex: 0 0 auto;
+      width: 19px;
+      height: 19px;
+      margin-top: 1px;
+      color: var(--teal);
+    }
+
+    .tracking-panel {
+      padding: 30px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .tracking-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 12px;
+    }
+
+    .field-label {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--navy-950);
+      font-size: .83rem;
+      font-weight: 800;
+    }
+
+    .tracking-field {
+      min-width: 0;
+      height: 55px;
+      padding: 0 17px;
+      color: var(--navy-950);
+      background: var(--paper);
+      border: 1.5px solid var(--teal);
+      border-radius: 10px;
+      font-size: .98rem;
+      transition: box-shadow .2s ease;
+    }
+
+    .tracking-field::placeholder {
+      color: #9aa9aa;
+    }
+
+    .tracking-field:focus {
+      outline: 0;
+      box-shadow: 0 0 0 4px rgba(10,143,141,.14);
+    }
+
+    .track-button {
+      align-self: end;
+      height: 55px;
+      padding: 0 25px;
+      color: white;
+      background: var(--teal);
+      border-radius: 10px;
+      font-weight: 850;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .track-button:hover {
+      background: var(--navy-900);
+      transform: translateY(-1px);
+    }
+
+    .sample-codes {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .sample-codes button {
+      padding: 6px 9px;
+      color: var(--navy-800);
+      background: var(--sky);
+      border-radius: 7px;
+      font-size: .76rem;
+      font-weight: 800;
+    }
+
+    .sample-codes button:hover {
+      background: #c4e8e5;
+    }
+
+    .tracking-result {
+      display: none;
+      margin-top: 28px;
+      padding-top: 25px;
+      border-top: 1px solid var(--line);
+    }
+
+    .tracking-result.is-visible {
+      display: block;
+      animation: reveal .35s ease both;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-topline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .result-kicker {
+      margin: 0 0 5px;
+      color: var(--muted);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .result-title {
+      margin: 0;
+      color: var(--navy-950);
+      font-size: 1.32rem;
+      letter-spacing: -.035em;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border-radius: 99px;
+      font-size: .73rem;
+      font-weight: 850;
+    }
+
+    .status-badge::before {
+      width: 7px;
+      height: 7px;
+      content: "";
+      background: currentColor;
+      border-radius: 50%;
+    }
+
+    .status-badge.success {
+      color: var(--success);
+      background: #e7f6ed;
+    }
+
+    .status-badge.warning {
+      color: var(--warning);
+      background: #fff1dd;
+    }
+
+    .status-badge.info {
+      color: var(--teal);
+      background: var(--sky);
+    }
+
+    .status-badge.danger {
+      color: var(--danger);
+      background: #ffebeb;
+    }
+
+    .result-route {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 18px 0 22px;
+      color: var(--muted);
+      font-size: .86rem;
+      font-weight: 700;
+    }
+
+    .route-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--navy-800);
+    }
+
+    .route-node svg {
+      width: 16px;
+      height: 16px;
+      color: var(--teal);
+    }
+
+    .route-arrow {
+      color: var(--yellow);
+      font-size: 1.2rem;
+    }
+
+    .progress-track {
+      height: 8px;
+      overflow: hidden;
+      background: #e8eeee;
+      border-radius: 99px;
+    }
+
+    .progress-bar {
+      width: 54%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), var(--teal-bright));
+      border-radius: inherit;
+      transition: width .4s ease;
+    }
+
+    .event-list {
+      display: grid;
+      gap: 0;
+      margin: 22px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .event-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 116px 19px minmax(0, 1fr);
+      gap: 12px;
+      min-height: 77px;
+      font-size: .85rem;
+    }
+
+    .event-item::after {
+      position: absolute;
+      top: 20px;
+      bottom: -6px;
+      left: 124px;
+      width: 1px;
+      content: "";
+      background: var(--line);
+    }
+
+    .event-item:last-child::after {
+      display: none;
+    }
+
+    .event-date {
+      padding-top: 1px;
+      color: var(--muted);
+      font-size: .73rem;
+      line-height: 1.35;
+      text-align: right;
+    }
+
+    .event-dot {
+      position: relative;
+      z-index: 1;
+      width: 13px;
+      height: 13px;
+      margin-top: 3px;
+      background: var(--yellow);
+      border: 3px solid var(--paper);
+      border-radius: 50%;
+      box-shadow: 0 0 0 1px var(--yellow);
+    }
+
+    .event-item:first-child .event-dot {
+      background: var(--teal);
+      box-shadow: 0 0 0 1px var(--teal), 0 0 0 5px rgba(10,143,141,.12);
+    }
+
+    .event-location {
+      margin: 0 0 3px;
+      color: var(--navy-950);
+      font-weight: 850;
+    }
+
+    .event-description {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .result-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 13px;
+      margin-top: 10px;
+      padding-top: 17px;
+      border-top: 1px solid var(--line);
+    }
+
+    .result-code {
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    .result-code strong {
+      color: var(--navy-800);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: .8rem;
+    }
+
+    .copy-link-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 11px;
+      color: var(--navy-800);
+      background: var(--sky);
+      border-radius: 8px;
+      font-size: .76rem;
+      font-weight: 850;
+    }
+
+    .copy-link-button:hover {
+      background: #c5e8e6;
+    }
+
+    .copy-link-button svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .tracking-error {
+      display: none;
+      margin-top: 20px;
+      padding: 13px 15px;
+      color: #8c4843;
+      background: #fff0ef;
+      border: 1px solid #f2cfcc;
+      border-radius: 10px;
+      font-size: .83rem;
+      font-weight: 650;
+    }
+
+    .tracking-error.is-visible {
+      display: block;
+    }
+
+    .journey-section {
+      padding: 100px 0 112px;
+      background: var(--paper);
+    }
+
+    .section-heading-center {
+      text-align: center;
+    }
+
+    .section-heading-center .section-copy {
+      margin-right: auto;
+      margin-left: auto;
+    }
+
+    .journey-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 54px;
+    }
+
+    .journey-card {
+      position: relative;
+      padding: 28px 20px 24px;
+      text-align: center;
+      background: var(--cream);
+      border: 1px solid transparent;
+      border-radius: 20px;
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    }
+
+    .journey-card:hover {
+      border-color: var(--line);
+      box-shadow: var(--shadow-soft);
+      transform: translateY(-4px);
+    }
+
+    .journey-number {
+      position: absolute;
+      top: 14px;
+      right: 17px;
+      color: #b9cdca;
+      font-size: .68rem;
+      font-weight: 900;
+      letter-spacing: .1em;
+    }
+
+    .journey-icon {
+      display: grid;
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 20px;
+      place-items: center;
+      color: var(--teal);
+      background: var(--sky);
+      border-radius: 50%;
+    }
+
+    .journey-icon svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    .journey-card h3 {
+      margin: 0;
+      color: var(--navy-950);
+      font-size: 1.05rem;
+      letter-spacing: -.025em;
+    }
+
+    .journey-card p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .about-section {
+      padding: 100px 0;
+      background: var(--cream);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: 80px;
+    }
+
+    .route-board {
+      position: relative;
+      min-height: 395px;
+      overflow: hidden;
+      padding: 25px;
+      color: white;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(24,182,168,.35), transparent 30%),
+        linear-gradient(145deg, var(--navy-950), var(--navy-900));
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+    }
+
+    .route-board::before {
+      position: absolute;
+      top: -130px;
+      right: -90px;
+      width: 320px;
+      height: 320px;
+      content: "";
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%;
+      box-shadow: 0 0 0 32px rgba(255,255,255,.03), 0 0 0 66px rgba(255,255,255,.025);
+    }
+
+    .board-label {
+      position: relative;
+      z-index: 1;
+      margin: 0;
+      color: var(--yellow);
+      font-size: .7rem;
+      font-weight: 850;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .board-route {
+      position: absolute;
+      top: 82px;
+      right: 72px;
+      bottom: 66px;
+      left: 72px;
+      border: 1.5px dashed rgba(255,200,87,.7);
+      border-color: rgba(255,200,87,.7) transparent rgba(255,200,87,.7) rgba(255,200,87,.7);
+      border-radius: 52%;
+      transform: rotate(10deg);
+    }
+
+    .board-route::before,
+    .board-route::after {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      content: "";
+      background: var(--yellow);
+      border: 4px solid var(--navy-900);
+      border-radius: 50%;
+      box-shadow: 0 0 0 4px rgba(255,200,87,.14);
+    }
+
+    .board-route::before {
+      top: -8px;
+      left: 25%;
+    }
+
+    .board-route::after {
+      right: 16%;
+      bottom: -8px;
+    }
+
+    .board-stop {
+      position: absolute;
+      z-index: 2;
+      display: grid;
+      gap: 3px;
+      padding: 12px 14px;
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    .board-stop strong {
+      font-size: .86rem;
+    }
+
+    .board-stop span {
+      color: rgba(255,255,255,.6);
+      font-size: .69rem;
+    }
+
+    .board-stop.origin {
+      top: 102px;
+      left: 30px;
+    }
+
+    .board-stop.crossing {
+      top: 204px;
+      right: 24px;
+    }
+
+    .board-stop.destination {
+      bottom: 36px;
+      left: 90px;
+    }
+
+    .board-transport {
+      position: absolute;
+      right: 28%;
+      top: 44%;
+      width: 93px;
+      height: 64px;
+      padding: 8px;
+      color: var(--navy-900);
+      background: var(--yellow);
+      border-radius: 12px;
+      transform: rotate(-14deg);
+    }
+
+    .board-transport svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .about-copy .section-title {
+      max-width: 500px;
+    }
+
+    .about-copy p:not(.eyebrow) {
+      max-width: 540px;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .highlight {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 15px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      font-size: .82rem;
+      font-weight: 750;
+    }
+
+    .highlight svg {
+      flex: 0 0 auto;
+      width: 18px;
+      height: 18px;
+      color: var(--teal);
+    }
+
+    .about-copy .button-primary {
+      margin-top: 31px;
+    }
+
+    .site-footer {
+      color: rgba(255,255,255,.7);
+      background: var(--navy-950);
+    }
+
+    .footer-main {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 50px;
+      padding: 52px 0 38px;
+    }
+
+    .footer-brand .brand {
+      color: white;
+    }
+
+    .footer-brand .brand-copy span {
+      color: var(--yellow);
+    }
+
+    .footer-description {
+      max-width: 290px;
+      margin: 18px 0 0;
+      color: rgba(255,255,255,.56);
+      font-size: .84rem;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      padding-top: 11px;
+      color: rgba(255,255,255,.75);
+      font-size: .84rem;
+      font-weight: 700;
+    }
+
+    .footer-nav a:hover {
+      color: var(--yellow);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 0 25px;
+      border-top: 1px solid rgba(255,255,255,.1);
+      color: rgba(255,255,255,.44);
+      font-size: .72rem;
+    }
+
+    .footer-bottom p {
+      margin: 0;
+    }
+
+    .footer-bottom strong {
+      color: rgba(255,255,255,.68);
+      font-weight: 800;
+    }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 60;
+      max-width: min(340px, calc(100% - 44px));
+      padding: 13px 16px;
+      color: white;
+      background: var(--navy-950);
+      border-left: 3px solid var(--yellow);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      font-size: .82rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .icon {
+      display: block;
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+    }
+
+    @media (max-width: 980px) {
+      .hero-shell {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding-top: 64px;
+      }
+
+      .hero-copy {
+        max-width: 700px;
+      }
+
+      .route-visual {
+        max-width: 650px;
+        min-height: 390px;
+        margin: 0 auto;
+      }
+
+      .tracking-wrap,
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 38px;
+      }
+
+      .tracking-intro {
+        padding-top: 0;
+      }
+
+      .tracking-intro .section-title {
+        max-width: 600px;
+      }
+
+      .tracking-note {
+        max-width: 650px;
+      }
+
+      .about-grid {
+        gap: 54px;
+      }
+
+      .about-copy {
+        max-width: 700px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .container {
+        width: min(calc(100% - 32px), var(--max-width));
+      }
+
+      .nav-shell {
+        min-height: 70px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .main-nav {
+        position: fixed;
+        top: 70px;
+        right: 16px;
+        left: 16px;
+        display: grid;
+        gap: 4px;
+        padding: 14px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition: opacity .2s ease, transform .2s ease;
+      }
+
+      .main-nav.is-open {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+
+      .main-nav a {
+        padding: 13px 12px;
+        border-radius: 8px;
+      }
+
+      .main-nav a:hover {
+        background: var(--cream);
+      }
+
+      .nav-cta {
+        justify-content: center;
+        margin-top: 4px;
+      }
+
+      .hero-shell {
+        min-height: auto;
+        padding: 62px 0 70px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.8rem, 15vw, 4.6rem);
+      }
+
+      .hero-description {
+        font-size: 1.03rem;
+      }
+
+      .route-visual {
+        min-height: 345px;
+        margin-top: 7px;
+      }
+
+      .transport-card.plane {
+        width: 150px;
+        height: 102px;
+        padding: 15px;
+      }
+
+      .transport-card.ship {
+        width: 174px;
+        height: 118px;
+        padding: 10px;
+      }
+
+      .transport-card.truck {
+        width: 235px;
+        height: 170px;
+      }
+
+      .visual-caption {
+        top: 0;
+        left: 3px;
+        max-width: 150px;
+        font-size: .58rem;
+      }
+
+      .tracking-section,
+      .journey-section,
+      .about-section {
+        padding: 72px 0;
+      }
+
+      .tracking-panel {
+        padding: 22px 18px;
+        border-radius: 20px;
+      }
+
+      .tracking-form {
+        grid-template-columns: 1fr;
+      }
+
+      .track-button {
+        width: 100%;
+      }
+
+      .journey-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+        margin-top: 36px;
+      }
+
+      .journey-card {
+        padding: 24px 13px 20px;
+      }
+
+      .journey-card p {
+        font-size: .8rem;
+      }
+
+      .journey-icon {
+        width: 58px;
+        height: 58px;
+        margin-bottom: 15px;
+      }
+
+      .journey-icon svg {
+        width: 28px;
+        height: 28px;
+      }
+
+      .route-board {
+        min-height: 330px;
+      }
+
+      .board-stop.origin {
+        top: 93px;
+        left: 20px;
+      }
+
+      .board-stop.crossing {
+        right: 16px;
+      }
+
+      .board-stop.destination {
+        bottom: 25px;
+        left: 58px;
+      }
+
+      .about-highlights {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-main {
+        display: grid;
+        gap: 25px;
+        padding-top: 38px;
+      }
+
+      .footer-nav {
+        padding-top: 0;
+      }
+
+      .footer-bottom {
+        display: grid;
+        gap: 7px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .button-primary,
+      .button-secondary {
+        width: 100%;
+      }
+
+      .event-item {
+        grid-template-columns: 81px 19px minmax(0, 1fr);
+        gap: 8px;
+      }
+
+      .event-item::after {
+        left: 88px;
+      }
+
+      .event-date {
+        font-size: .67rem;
+      }
+
+      .result-topline {
+        display: grid;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container nav-shell">
+      <a class="brand" href="#inicio" aria-label="TBA Express, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path d="M4 17c3.8-5.5 7.5-8.8 16-10"></path>
+            <path d="M15.5 6.9H20v4.5"></path>
+            <circle cx="5" cy="17" r="1.5"></circle>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>TBA</strong>
+          <span>Express</span>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Menú principal">
+        <a class="is-active" href="#inicio">Inicio</a>
+        <a href="#proceso">Cómo funciona</a>
+        <a href="#sobre">Sobre TBA</a>
+        <a class="nav-cta" href="#rastrear">Rastrear envío <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio">
+      <div class="container hero-shell">
+        <div class="hero-copy">
+          <p class="eyebrow">Conectando Latinoamérica</p>
+          <h1>Tu envío online.<br>Su próximo <span>destino.</span></h1>
+          <p class="hero-description">Seguimiento claro para cada paquete, desde el origen hasta tu puerta. TBA Express conecta rutas internacionales con la cercanía que esperas.</p>
+          <div class="hero-actions">
+            <a class="button-primary" href="#rastrear">Rastrea tu envío <span aria-hidden="true">→</span></a>
+            <a class="button-secondary" href="#sobre">Conoce TBA Express</a>
+          </div>
+          <div class="hero-microcopy" aria-label="Beneficios">
+            <span>Actualizaciones en cada etapa</span>
+            <span>Rutas aéreas, marítimas y terrestres</span>
+          </div>
+        </div>
+
+        <div class="route-visual" aria-label="Ilustración de la red logística de TBA Express">
+          <div class="route-path" aria-hidden="true"></div>
+
+          <div class="transport-card plane" role="img" aria-label="Avião em rota internacional">
+            <svg viewBox="0 0 240 150" aria-hidden="true">
+              <defs>
+                <linearGradient id="plane-bg" x1="0" x2="1">
+                  <stop offset="0" stop-color="#dff4f2"></stop>
+                  <stop offset="1" stop-color="#ffffff"></stop>
+                </linearGradient>
+              </defs>
+              <rect width="240" height="150" rx="22" fill="url(#plane-bg)"></rect>
+              <path d="M35 106c41-24 82-34 169-38" fill="none" stroke="#a9d7d3" stroke-width="3" stroke-dasharray="8 8"></path>
+              <path d="m55 86 51-18 37-40c3-3 8-1 7 4l-8 39 54 9c8 1 10 12 2 15l-56-2-22 32c-2 3-7 2-7-2l3-31-43 5c-8 1-11-7-18-11z" fill="#0a8f8d"></path>
+              <path d="m116 73 29-34 4 1-9 38zM105 86l-15 24-3-1 5-26z" fill="#ffc857"></path>
+              <circle cx="205" cy="42" r="7" fill="#ffc857"></circle>
+              <circle cx="220" cy="31" r="3" fill="#0a8f8d" opacity=".55"></circle>
+            </svg>
+          </div>
+
+          <div class="transport-card ship" role="img" aria-label="Navio carguero cruzando el océano">
+            <svg viewBox="0 0 270 180" aria-hidden="true">
+              <defs>
+                <linearGradient id="ship-bg" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#e9f8f5"></stop>
+                  <stop offset="1" stop-color="#c2e8e5"></stop>
+                </linearGradient>
+              </defs>
+              <rect width="270" height="180" rx="24" fill="url(#ship-bg)"></rect>
+              <circle cx="218" cy="46" r="18" fill="#ffc857" opacity=".9"></circle>
+              <path d="M23 132c28-10 58-10 86 0s58 10 86 0 46-10 69 0" fill="none" stroke="#0a8f8d" stroke-width="5" opacity=".45"></path>
+              <path d="M38 109h180l-17 29H62z" fill="#073b4c"></path>
+              <path d="M55 92h112v20H55z" fill="#0c5263"></path>
+              <path d="M65 72h29v20H65zM101 66h29v26h-29zM137 72h29v20h-29z" fill="#ffc857"></path>
+              <path d="M177 59h26v53h-26zM203 82h22v30h-22z" fill="#0a8f8d"></path>
+              <path d="M181 53h17" stroke="#073b4c" stroke-width="5" stroke-linecap="round"></path>
+              <path d="M47 143c35 9 63 9 96 0s66-9 102 0" fill="none" stroke="#0a8f8d" stroke-width="3" opacity=".65"></path>
+            </svg>
+          </div>
+
+          <div class="transport-card truck" role="img" aria-label="Caminhão de carga em rota terrestre">
+            <svg viewBox="0 0 360 250" aria-hidden="true">
+              <defs>
+                <linearGradient id="truck-bg" x1="0" x2="1">
+                  <stop offset="0" stop-color="#ffe49a"></stop>
+                  <stop offset="1" stop-color="#ffc857"></stop>
+                </linearGradient>
+                <linearGradient id="truck-body" x1="0" x2="1">
+                  <stop offset="0" stop-color="#073b4c"></stop>
+                  <stop offset="1" stop-color="#0a8f8d"></stop>
+                </linearGradient>
+              </defs>
+              <rect width="360" height="250" rx="25" fill="url(#truck-bg)"></rect>
+              <path d="M26 191h304" stroke="#d79f2e" stroke-width="5" stroke-linecap="round" opacity=".65"></path>
+              <path d="M31 98h194v95H31z" fill="url(#truck-body)"></path>
+              <path d="M225 125h54l38 42v26H225z" fill="#0c5263"></path>
+              <path d="M232 134h37l24 28h-61z" fill="#b8e6e1"></path>
+              <path d="M44 112h169v63H44z" fill="#0a8f8d"></path>
+              <path d="M60 130 87 108h15l-33 65H53z" fill="#ffc857"></path>
+              <text x="86" y="151" fill="#fff" font-family="Arial, sans-serif" font-size="31" font-weight="800">TBA</text>
+              <text x="89" y="172" fill="#dff4f2" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="3">EXPRESS</text>
+              <path d="M225 154h26" stroke="#ffc857" stroke-width="5" stroke-linecap="round"></path>
+              <circle cx="85" cy="198" r="23" fill="#073b4c"></circle>
+              <circle cx="85" cy="198" r="10" fill="#b8e6e1"></circle>
+              <circle cx="258" cy="198" r="23" fill="#073b4c"></circle>
+              <circle cx="258" cy="198" r="10" fill="#b8e6e1"></circle>
+              <circle cx="314" cy="198" r="23" fill="#073b4c"></circle>
+              <circle cx="314" cy="198" r="10" fill="#b8e6e1"></circle>
+            </svg>
+          </div>
+
+          <p class="visual-caption">Un solo seguimiento.<br>Muchas rutas para llegar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="tracking-section" id="rastrear" aria-labelledby="tracking-title">
+      <div class="container tracking-wrap">
+        <div class="tracking-intro">
+          <p class="eyebrow">Del envío hasta ti</p>
+          <h2 class="section-title" id="tracking-title">¿Dónde está tu envío?</h2>
+          <p class="section-copy">Ingresa tu código de seguimiento para consultar el estado más reciente y el recorrido de tu paquete.</p>
+          <div class="tracking-note">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 10v6"></path>
+              <path d="M12 7.2h.01"></path>
+            </svg>
+            <span>Consulta de demostración incluida. Prueba uno de los códigos sugeridos para ver el historial completo.</span>
+          </div>
+        </div>
+
+        <div class="tracking-panel">
+          <form class="tracking-form" id="trackingForm">
+            <div>
+              <label class="field-label" for="trackingCode">Código de seguimiento</label>
+              <input class="tracking-field" id="trackingCode" name="trackingCode" type="text" autocomplete="off" placeholder="Ej.: TBA-2026-001" spellcheck="false" aria-describedby="sampleCodes">
+            </div>
+            <button class="track-button" type="submit">Rastrear</button>
+          </form>
+
+          <div class="sample-codes" id="sampleCodes">
+            <span>Prueba con:</span>
+            <button type="button" data-code="TBA-2026-001">TBA-2026-001</button>
+            <button type="button" data-code="TBA-2026-002">TBA-2026-002</button>
+            <button type="button" data-code="TBA-2026-003">TBA-2026-003</button>
+          </div>
+
+          <div class="tracking-error" id="trackingError" role="alert"></div>
+          <div class="tracking-result" id="trackingResult" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="journey-section" id="proceso" aria-labelledby="journey-title">
+      <div class="container">
+        <div class="section-heading-center">
+          <p class="eyebrow">Cada etapa importa</p>
+          <h2 class="section-title" id="journey-title">De la tienda a tu puerta.</h2>
+          <p class="section-copy">Un recorrido que empieza con tu compra y termina con la tranquilidad de recibirla.</p>
+        </div>
+
+        <div class="journey-grid">
+          <article class="journey-card">
+            <span class="journey-number">01</span>
+            <div class="journey-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m5 8 7-4 7 4-7 4z"></path>
+                <path d="M5 8v8l7 4 7-4V8"></path>
+                <path d="M12 12v8"></path>
+                <path d="m8.5 6 7 4"></path>
+              </svg>
+            </div>
+            <h3>Compra realizada</h3>
+            <p>Todo comienza con el pedido que haces en tu tienda online.</p>
+          </article>
+
+          <article class="journey-card">
+            <span class="journey-number">02</span>
+            <div class="journey-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 7h11v10H3z"></path>
+                <path d="M14 11h4l3 3v3h-7z"></path>
+                <path d="M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path>
+                <path d="M5 7V5h7"></path>
+              </svg>
+            </div>
+            <h3>Envío en camino</h3>
+            <p>Tu pedido pasa por las rutas que lo acercan a su destino.</p>
+          </article>
+
+          <article class="journey-card">
+            <span class="journey-number">03</span>
+            <div class="journey-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M11 7v4l2.5 2"></path>
+                <path d="m16.5 16.5 4 4"></path>
+              </svg>
+            </div>
+            <h3>Sigue cada etapa</h3>
+            <p>Consulta el código que recibiste y mira las actualizaciones.</p>
+          </article>
+
+          <article class="journey-card">
+            <span class="journey-number">04</span>
+            <div class="journey-icon">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m3 11 9-7 9 7"></path>
+                <path d="M5 10v10h14V10"></path>
+                <path d="M9 20v-6h6v6"></path>
+                <path d="M17 7V4h2v5"></path>
+              </svg>
+            </div>
+            <h3>Llega hasta ti</h3>
+            <p>La mejor parte: abrir la puerta y recibir lo que elegiste.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="sobre" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="route-board" aria-label="Mapa ilustrado de una ruta desde el origen hasta el destino">
+          <p class="board-label">Rutas que acercan</p>
+          <div class="board-route" aria-hidden="true"></div>
+          <div class="board-stop origin">
+            <strong>Origen</strong>
+            <span>Centro logístico</span>
+          </div>
+          <div class="board-stop crossing">
+            <strong>En tránsito</strong>
+            <span>Ruta internacional</span>
+          </div>
+          <div class="board-stop destination">
+            <strong>Destino</strong>
+            <span>Tu dirección</span>
+          </div>
+          <div class="board-transport" aria-hidden="true">
+            <svg viewBox="0 0 120 80">
+              <path d="M15 45h70l-8 15H25z" fill="#073b4c"></path>
+              <path d="M27 30h33v15H27z" fill="#0a8f8d"></path>
+              <path d="M65 38h18l12 12H65z" fill="#0c5263"></path>
+              <circle cx="35" cy="63" r="8" fill="#073b4c"></circle>
+              <circle cx="78" cy="63" r="8" fill="#073b4c"></circle>
+              <circle cx="35" cy="63" r="3" fill="#dff4f2"></circle>
+              <circle cx="78" cy="63" r="3" fill="#dff4f2"></circle>
+              <path d="M35 36 43 27h6l-8 18h-8z" fill="#ffc857"></path>
+            </svg>
+          </div>
+        </div>
+
+        <div class="about-copy">
+          <p class="eyebrow">Sobre TBA Express</p>
+          <h2 class="section-title" id="about-title">El próximo camino es hasta ti.</h2>
+          <p>TBA Express nace para hacer que los envíos internacionales sean más fáciles de entender. Unimos comercios, rutas y personas con información clara en cada paso.</p>
+          <p>Desde el avión hasta el navío y el camión que llega a tu ciudad, cuidamos el recorrido para que siempre sepas qué viene después.</p>
+          <div class="about-highlights">
+            <div class="highlight">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5"></path>
+              </svg>
+              <span>Seguimiento simple y centralizado</span>
+            </div>
+            <div class="highlight">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v18M3 12h18"></path>
+                <circle cx="12" cy="12" r="9"></circle>
+              </svg>
+              <span>Conexiones pensadas para LATAM</span>
+            </div>
+          </div>
+          <a class="button-primary" href="#rastrear">Acompaña tu envío <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="#inicio" aria-label="TBA Express, inicio">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <path d="M4 17c3.8-5.5 7.5-8.8 16-10"></path>
+              <path d="M15.5 6.9H20v4.5"></path>
+              <circle cx="5" cy="17" r="1.5"></circle>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>TBA</strong>
+            <span>Express</span>
+          </span>
+        </a>
+        <p class="footer-description">Seguimiento cercano para las rutas que conectan Latinoamérica.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Enlaces del pie de página">
+        <a href="#inicio">Inicio</a>
+        <a href="#proceso">Cómo funciona</a>
+        <a href="#sobre">Sobre TBA</a>
+        <a href="#rastrear">Rastreo</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="currentYear">2026</span> TBA Express. Todos los derechos reservados.</p>
+      <p><strong>Conectando rutas. Acercando personas.</strong></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var shipments = {
+        "TBA-2026-001": {
+          status: "En tránsito internacional",
+          tone: "warning",
+          route: ["Shenzhen, China", "Ciudad de México, México"],
+          progress: "57%",
+          events: [
+            {
+              date: "12 dic 2026<br>10:20",
+              location: "Tránsito internacional",
+              description: "Carga siguiendo por vía marítima hacia el país de destino."
+            },
+            {
+              date: "07 dic 2026<br>09:00",
+              location: "Shenzhen, China",
+              description: "El envío salió del centro logístico y fue asignado a la ruta marítima."
+            },
+            {
+              date: "04 dic 2026<br>16:45",
+              location: "Shenzhen, China",
+              description: "Pedido recibido y preparado para despacho internacional."
+            }
+          ]
+        },
+        "TBA-2026-002": {
+          status: "En distribución local",
+          tone: "info",
+          route: ["Miami, Estados Unidos", "Bogotá, Colombia"],
+          progress: "82%",
+          events: [
+            {
+              date: "13 dic 2026<br>08:35",
+              location: "Bogotá, Colombia",
+              description: "El paquete está en la unidad de distribución de tu ciudad."
+            },
+            {
+              date: "12 dic 2026<br>19:10",
+              location: "Bogotá, Colombia",
+              description: "Envío liberado y recibido en el centro logístico nacional."
+            },
+            {
+              date: "10 dic 2026<br>14:05",
+              location: "Miami, Estados Unidos",
+              description: "Vuelo internacional completado. Envío en proceso de conexión."
+            }
+          ]
+        },
+        "TBA-2026-003": {
+          status: "Entregado",
+          tone: "success",
+          route: ["Madrid, España", "Buenos Aires, Argentina"],
+          progress: "100%",
+          events: [
+            {
+              date: "13 dic 2026<br>11:42",
+              location: "Buenos Aires, Argentina",
+              description: "Entrega confirmada. Gracias por elegir TBA Express."
+            },
+            {
+              date: "13 dic 2026<br>08:16",
+              location: "Buenos Aires, Argentina",
+              description: "El envío salió a reparto con destino a tu dirección."
+            },
+            {
+              date: "11 dic 2026<br>18:30",
+              location: "Buenos Aires, Argentina",
+              description: "Paquete recibido en el centro de distribución local."
+            }
+          ]
+        }
+      };
+
+      var trackingForm = document.getElementById("trackingForm");
+      var trackingCode = document.getElementById("trackingCode");
+      var trackingResult = document.getElementById("trackingResult");
+      var trackingError = document.getElementById("trackingError");
+      var toast = document.getElementById("toast");
+      var currentYear = document.getElementById("currentYear");
+      var mainNav = document.getElementById("main-nav");
+      var menuToggle = document.querySelector(".menu-toggle");
+      var toastTimer;
+
+      if (currentYear) {
+        currentYear.textContent = new Date().getFullYear();
+      }
+
+      function normalizeCode(value) {
+        return value.trim().toUpperCase().replace(/\s+/g, "");
+      }
+
+      function escapeHtml(value) {
+        return value.replace(/[&<>"']/g, function (character) {
+          return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            "\"": "&quot;",
+            "'": "&#039;"
+          }[character];
+        });
+      }
+
+      function iconMarkup(type) {
+        if (type === "ship") {
+          return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h18l-3 5H6z"></path><path d="M7 10h10v4H7zM9 6h3v4H9zM13 7h3v3h-3z"></path><path d="M4 20c2 1 4 1 6 0s4-1 6 0 4 1 6 0"></path></svg>';
+        }
+        return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17c3-4.5 6.3-6.8 16-9"></path><path d="M15 7h5v5"></path><circle cx="5" cy="17" r="1.4"></circle></svg>';
+      }
+
+      function renderResult(code) {
+        var shipment = shipments[code];
+        if (!shipment) {
+          trackingResult.classList.remove("is-visible");
+          trackingError.textContent = "No encontramos ese código. Prueba con TBA-2026-001, TBA-2026-002 o TBA-2026-003.";
+          trackingError.classList.add("is-visible");
+          return;
+        }
+
+        trackingError.classList.remove("is-visible");
+        trackingResult.classList.add("is-visible");
+
+        var eventMarkup = shipment.events.map(function (event) {
+          return '<li class="event-item"><div class="event-date">' + event.date + '</div><div class="event-dot" aria-hidden="true"></div><div><p class="event-location">' + event.location + '</p><p class="event-description">' + event.description + '</p></div></li>';
+        }).join("");
+
+        trackingResult.innerHTML =
+          '<div class="result-topline">' +
+            '<div><p class="result-kicker">Estado actual</p><h3 class="result-title">' + shipment.status + '</h3></div>' +
+            '<span class="status-badge ' + shipment.tone + '">' + shipment.status + '</span>' +
+          '</div>' +
+          '<div class="result-route">' +
+            '<span class="route-node">' + iconMarkup("ship") + '<span>' + shipment.route[0] + '</span></span>' +
+            '<span class="route-arrow" aria-hidden="true">→</span>' +
+            '<span class="route-node">' + iconMarkup("truck") + '<span>' + shipment.route[1] + '</span></span>' +
+          '</div>' +
+          '<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + shipment.progress.replace("%", "") + '" aria-label="Progreso del envío"><div class="progress-bar" style="width:' + shipment.progress + '"></div></div>' +
+          '<ol class="event-list">' + eventMarkup + '</ol>' +
+          '<div class="result-bottom"><span class="result-code">Código: <strong>' + escapeHtml(code) + '</strong></span><button class="copy-link-button" type="button" id="copyTrackingLink"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"></path></svg>Copiar enlace</button></div>';
+
+        var copyButton = document.getElementById("copyTrackingLink");
+        if (copyButton) {
+          copyButton.addEventListener("click", function () {
+            var shareUrl = window.location.href.split("#")[0] + "?rastrear=" + encodeURIComponent(code) + "#rastrear";
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(shareUrl).then(function () {
+                showToast("Enlace de consulta copiado.");
+              }).catch(function () {
+                showToast("Enlace listo: " + shareUrl);
+              });
+            } else {
+              showToast("Enlace listo: " + shareUrl);
+            }
+          });
+        }
+      }
+
+      function showToast(message) {
+        window.clearTimeout(toastTimer);
+        toast.textContent = message;
+        toast.classList.add("is-visible");
+        toastTimer = window.setTimeout(function () {
+          toast.classList.remove("is-visible");
+        }, 3500);
+      }
+
+      function track(code) {
+        var normalized = normalizeCode(code || "");
+        trackingCode.value = normalized;
+        if (!normalized) {
+          trackingResult.classList.remove("is-visible");
+          trackingError.textContent = "Escribe un código de seguimiento para consultar tu envío.";
+          trackingError.classList.add("is-visible");
+          trackingCode.focus();
+          return;
+        }
+
+        renderResult(normalized);
+        var newUrl = window.location.pathname + "?rastrear=" + encodeURIComponent(normalized) + "#rastrear";
+        window.history.replaceState({}, "", newUrl);
+        window.location.hash = "rastrear";
+      }
+
+      trackingForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        track(trackingCode.value);
+      });
+
+      document.querySelectorAll("[data-code]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          track(button.getAttribute("data-code"));
+        });
+      });
+
+      document.querySelectorAll(".main-nav a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          mainNav.classList.remove("is-open");
+          menuToggle.setAttribute("aria-expanded", "false");
+          document.body.classList.remove("menu-open");
+        });
+      });
+
+      menuToggle.addEventListener("click", function () {
+        var isOpen = mainNav.classList.toggle("is-open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        document.body.classList.toggle("menu-open", isOpen);
+      });
+
+      var params = new URLSearchParams(window.location.search);
+      var initialCode = params.get("rastrear") || params.get("tracking");
+      if (initialCode) {
+        trackingCode.value = initialCode;
+        renderResult(normalizeCode(initialCode));
+        window.setTimeout(function () {
+          document.getElementById("rastrear").scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 120);
+      }
+    }());
+  </script>
+</body>
+</html>
