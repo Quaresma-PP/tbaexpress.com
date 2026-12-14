@@ -1847,10 +1847,47 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script>
+ <script>
     (function () {
       "use strict";
 
+      var codigos = {
+        "TBA268188124437X": 10,
+        "TBA268194725831X": 10,
+        "TBA268183649207X": 10,
+        "TBA268157382946X": 10,
+        "TBA268192846153X": 10,
+        "TBA268174936281X": 10,
+        "TBA268163827495X": 10,
+        "TBA268185729364X": 10,
+        "TBA268196384721X": 10,
+        "TBA268142857936X": 10,
+        "TBA268173946825X": 10,
+        "TBA268159283746X": 10,
+        "TBA268184627391X": 10,
+        "TBA268197352864X": 10,
+        "TBA268165839247X": 10,
+        "TBA268178294563X": 10,
+        "TBA268193746182X": 10,
+        "TBA268146382759X": 10,
+        "TBA268182957436X": 10,
+        "TBA268167493825X": 10,
+        "TBA268195826347X": 10,
+        "TBA268127483956X": 12,
+        "TBA268129638472X": 12,
+        "TBA268125927381X": 12,
+        "TBA268128364795X": 12,
+        "TBA268124795263X": 12,
+        "TBA268137492856X": 13,
+        "TBA268139285647X": 13,
+        "TBA268135846291X": 13,
+        "TBA268138627493X": 13,
+        "TBA268134963728X": 13
+      };
+
+      function codigoValido(code) {
+        return Object.prototype.hasOwnProperty.call(codigos, code);
+      }
 
       var trackingForm = document.getElementById("trackingForm");
       var trackingCode = document.getElementById("trackingCode");
@@ -1890,33 +1927,50 @@
       }
 
       var activeCode = "";
+
       function renderResult(code) {
         activeCode = code;
-        if (code === "TBA268188124437X") {
+
+        if (codigoValido(code)) {
           trackingError.classList.remove("is-visible");
           trackingResult.classList.add("is-visible");
           trackingResult.hidden = false;
           trackingResult.style.setProperty("display", "block", "important");
+
+          var inicio = codigos[code];
+
           var steps = [
-            [10, "Pedido en preparación"],
-            [11, "Pedido recogido"],
-            [17, "El pedido llegó al centro logístico"],
-            [19, "El pedido salió del centro logístico"],
-            [22, "El pedido llegó al centro de distribución"],
-            [24, "Pedido verificado y autorizado para su clasificación"],
-            [26, "Pedido en ruta de entrega a tu dirección"]
+            [inicio, "Pedido en preparación"],
+            [inicio + 1, "Pedido recogido"],
+            [inicio + 7, "El pedido llegó al centro logístico"],
+            [inicio + 9, "El pedido salió del centro logístico"],
+            [inicio + 12, "El pedido llegó al centro de distribución"],
+            [inicio + 14, "Pedido verificado y autorizado para su clasificación"],
+            [inicio + 16, "Pedido en ruta de entrega a tu dirección"]
           ];
-          var completed = steps.filter(function(step) { return Date.now() >= new Date(2026, 11, step[0]).getTime(); });
-          var status = completed.length ? completed[completed.length - 1][1] : 'Pendiente de preparación';
-          trackingResult.innerHTML = '<h3 class="result-title">Seguimiento del pedido</h3><p class="result-code">Código: <strong>' + escapeHtml(code) + '</strong></p><div style="margin:16px 0;padding:14px;border:1px solid #dce8e7;border-radius:12px;background:#f7f8f4"><strong>Estado actual :</strong> ' + status + '<br></div><ol class="demo-timeline">' + completed.map(function(step, index) {
+
+          var completed = steps.filter(function(step) {
+            return Date.now() >= new Date(2026, 11, step[0]).getTime();
+          });
+
+          var status = completed.length
+            ? completed[completed.length - 1][1]
+            : 'Pendiente de preparación';
+
+          trackingResult.innerHTML = '<h3 class="result-title">Seguimiento del pedido</h3><p class="result-kicker">Simulación académica · Datos ficticios</p><p class="result-code">Código: <strong>' + escapeHtml(code) + '</strong></p><div style="margin:16px 0;padding:14px;border:1px solid #dce8e7;border-radius:12px;background:#f7f8f4"><strong>Estado actual :</strong> ' + status + '<br></div><ol class="demo-timeline">' + completed.map(function(step, index) {
+
             var done = Date.now() >= new Date(2026, 11, step[0], 0, 0, 0).getTime();
+
             return '<li class="demo-step' + (done ? ' done' : '') + '"><div class="demo-date">' + step[0] + ' de dic. de 2026,<br>00:00</div><span class="demo-dot" aria-hidden="true">' + (done ? '✓' : '') + '</span><div class="demo-label">' + step[1] + '<span class="result-kicker" style="display:block;margin-top:4px">' + (done ? 'Completado ' : 'Estimado') + '</span></div></li>';
+
           }).join('') + '</ol>';
+
           return;
         }
+
         trackingResult.classList.remove("is-visible");
         trackingResult.hidden = true;
-          trackingResult.style.setProperty("display", "none", "important");
+        trackingResult.style.setProperty("display", "none", "important");
         trackingResult.innerHTML = "";
         trackingError.textContent = "Código de seguimiento no encontrado.";
         trackingError.classList.add("is-visible");
@@ -1934,17 +1988,21 @@
       function track(code) {
         var normalized = normalizeCode(code || "");
         trackingCode.value = normalized;
-        if (normalized !== "TBA268188124437X") {
+
+        if (!codigoValido(normalized)) {
           try {
             var clean = new URL(window.location.href);
-            ["codigo", "rastrear", "tracking"].forEach(function(key) { clean.searchParams.delete(key); });
+            ["codigo", "rastrear", "tracking"].forEach(function(key) {
+              clean.searchParams.delete(key);
+            });
             window.history.replaceState(null, "", clean.href);
           } catch (error) {}
         }
+
         if (!normalized) {
           activeCode = "";
           trackingResult.classList.remove("is-visible");
-        trackingResult.hidden = true;
+          trackingResult.hidden = true;
           trackingResult.style.setProperty("display", "none", "important");
           trackingResult.innerHTML = "";
           trackingError.textContent = "Escribe un código de seguimiento para consultar tu envío.";
@@ -1954,15 +2012,15 @@
         }
 
         renderResult(normalized);
-        
-        if (normalized === "TBA268188124437X") {
+
+        if (codigoValido(normalized)) {
           try {
             var url = new URL(window.location.href);
             url.searchParams.set("codigo", normalized);
             url.searchParams.delete("rastrear");
             url.searchParams.delete("tracking");
             window.history.replaceState(null, "", url.href);
-          } catch (error) { /* La consulta sigue funcionando si el navegador bloquea la URL. */ }
+          } catch (error) {}
         }
       }
 
@@ -1970,7 +2028,6 @@
         event.preventDefault();
         track(trackingCode.value);
       });
-
 
       document.querySelectorAll(".main-nav a").forEach(function (link) {
         link.addEventListener("click", function () {
@@ -1986,410 +2043,28 @@
         document.body.classList.toggle("menu-open", isOpen);
       });
 
-      window.setInterval(function () { if (activeCode === "TBA268188124437X") renderResult(activeCode); }, 30000);
+      window.setInterval(function () {
+        if (codigoValido(activeCode)) {
+          renderResult(activeCode);
+        }
+      }, 30000);
+
       var params = new URLSearchParams(window.location.search);
       var initialCode = params.get("codigo") || params.get("rastrear") || params.get("tracking");
+
       if (initialCode) {
         track(initialCode);
         window.setTimeout(function () {
-          document.getElementById("rastrear").scrollIntoView({ behavior: "smooth", block: "start" });
+          document.getElementById("rastrear").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
         }, 120);
       }
+
     }());
-  </script>
-
-  <script>
-(function () {
-  const codigos = {
-    // Inicio: 10/12/2026
-    "TBA268188124437X": 10,
-    "TBA268194725831X": 10,
-    "TBA268183649207X": 10,
-    "TBA268157382946X": 10,
-    "TBA268192846153X": 10,
-    "TBA268174936281X": 10,
-    "TBA268163827495X": 10,
-    "TBA268185729364X": 10,
-    "TBA268196384721X": 10,
-    "TBA268142857936X": 10,
-    "TBA268173946825X": 10,
-    "TBA268159283746X": 10,
-    "TBA268184627391X": 10,
-    "TBA268197352864X": 10,
-    "TBA268165839247X": 10,
-    "TBA268178294563X": 10,
-    "TBA268193746182X": 10,
-    "TBA268146382759X": 10,
-    "TBA268182957436X": 10,
-    "TBA268167493825X": 10,
-    "TBA268195826347X": 10,
-
-    // Inicio: 12/12/2026
-    "TBA268127483956X": 12,
-    "TBA268129638472X": 12,
-    "TBA268125927381X": 12,
-    "TBA268128364795X": 12,
-    "TBA268124795263X": 12,
-
-    // Inicio: 13/12/2026
-    "TBA268137492856X": 13,
-    "TBA268139285647X": 13,
-    "TBA268135846291X": 13,
-    "TBA268138627493X": 13,
-    "TBA268134963728X": 13
-  };
-
-  function iniciar() {
-    const form = document.getElementById("trackingForm");
-    const input = document.getElementById("trackingCode");
-    const result = document.getElementById("trackingResult");
-    const error = document.getElementById("trackingError");
-
-    if (!form || !input || !result || !error) {
-      console.error("Elementos de seguimiento no encontrados.");
-      return;
-    }
-
-    let codigoAtual = null;
-
-    const samples = document.getElementById("sampleCodes");
-
-    if (samples) {
-      samples.remove();
-    }
-
-    input.removeAttribute("aria-describedby");
-    input.placeholder = "Ingresa tu código de seguimiento";
-
-    function codigoValido(code) {
-      return Object.prototype.hasOwnProperty.call(codigos, code);
-    }
-
-    function formatarData(data) {
-      return data.toLocaleDateString("es-ES", {
-        day: "numeric",
-        month: "short",
-        year: "numeric"
-      });
-    }
-
-    function renderResult(code) {
-      const inicio = codigos[code];
-      const agora = new Date();
-
-      const etapas = [
-        [0, "Pedido en preparación"],
-        [1, "Pedido recogido"],
-        [7, "El pedido llegó al centro logístico"],
-        [9, "El pedido salió del centro logístico"],
-        [12, "El pedido llegó al centro de distribución"],
-        [14, "Pedido verificado y autorizado para su clasificación"],
-        [16, "Pedido en ruta de entrega a tu dirección"]
-      ];
-
-      const previsao = new Date(
-        2026, 11, inicio + 16
-      ).toLocaleDateString("es-ES", {
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-      });
-
-      const concluidas = etapas
-        .map(function (etapa) {
-          return {
-            data: new Date(2026, 11, inicio + etapa[0]),
-            texto: etapa[1]
-          };
-        })
-        .filter(function (etapa) {
-          return etapa.data <= agora;
-        });
-
-      const status = concluidas.length
-        ? concluidas[concluidas.length - 1].texto
-        : "Pendiente de preparación";
-
-      let html = `
-        <div class="tba-card">
-          <div class="tba-demo">
-            Simulación académica · Datos ficticios
-          </div>
-
-          <div class="tba-heading">
-            Seguimiento del pedido
-          </div>
-
-          <div class="tba-code">${code}</div>
-
-          
-
-          <div class="tba-status">
-            ${status}
-          </div>
-
-          <div class="tba-timeline">
-      `;
-
-      concluidas.forEach(function (etapa) {
-        html += `
-          <div class="tba-event">
-            <div class="tba-date">
-              ${formatarData(etapa.data)}
-              <br>00:00
-            </div>
-
-            <div class="tba-marker">
-              <span>✓</span>
-            </div>
-
-            <div class="tba-description">
-              ${etapa.texto}
-            </div>
-          </div>
-        `;
-      });
-
-      if (!concluidas.length) {
-        html += `
-          <p>Aún no hay movimientos registrados.</p>
-        `;
-      }
-
-      html += "</div></div>";
-
-      result.innerHTML = html;
-      result.classList.add("is-visible");
-      result.style.display = "block";
-      result.hidden = false;
-    }
-
-    function atualizarURL(code) {
-      try {
-        const url = new URL(window.location.href);
-
-        url.searchParams.set("codigo", code);
-
-        window.history.replaceState(
-          null,
-          "",
-          url.toString()
-        );
-      } catch (e) {
-        console.warn("No se pudo actualizar la URL.");
-      }
-    }
-
-    function track() {
-      const code = input.value
-        .trim()
-        .toUpperCase();
-
-      codigoAtual = null;
-
-      error.style.display = "none";
-      error.classList.remove("is-visible");
-
-      result.innerHTML = "";
-      result.style.display = "none";
-      result.classList.remove("is-visible");
-
-      if (!codigoValido(code)) {
-        error.textContent =
-          "Código de seguimiento no encontrado.";
-
-        error.style.display = "block";
-        error.classList.add("is-visible");
-
-        try {
-          const url = new URL(window.location.href);
-          url.searchParams.delete("codigo");
-          history.replaceState(null, "", url.toString());
-        } catch (e) {}
-
-        return;
-      }
-
-      codigoAtual = code;
-
-      renderResult(code);
-      atualizarURL(code);
-    }
-
-    form.addEventListener("submit", function (event) {
-      event.preventDefault();
-      track();
-    });
-
-    // Actualización automática cada 30 segundos.
-    setInterval(function () {
-      if (codigoAtual) {
-        renderResult(codigoAtual);
-      }
-    }, 30000);
-
-    // Consulta automática desde la URL.
-    const params = new URLSearchParams(
-      window.location.search
-    );
-
-    const codigoURL = params.get("codigo");
-
-    if (codigoURL) {
-      input.value = codigoURL;
-      track();
-    }
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener(
-      "DOMContentLoaded",
-      iniciar
-    );
-  } else {
-    iniciar();
-  }
-})();
 </script>
 
-<style>
-#trackingResult {
-  margin-top: 24px;
-  width: 100%;
-}
 
-.tba-card {
-  background: #ffffff;
-  border-radius: 16px;
-  padding: 22px 0;
-  color: #1e293b;
-  font-family: Arial, sans-serif;
-}
-
-.tba-demo {
-  font-size: 12px;
-  color: #64748b;
-  margin-bottom: 14px;
-}
-
-.tba-heading {
-  font-size: 22px;
-  font-weight: 800;
-  margin-bottom: 6px;
-}
-
-.tba-code {
-  color: #64748b;
-  font-size: 14px;
-  margin-bottom: 20px;
-}
-
-.tba-estimate {
-  background: #f0faf5;
-  border: 1px solid #d5eee0;
-  border-radius: 12px;
-  padding: 18px;
-  margin-bottom: 18px;
-}
-
-.tba-estimate small {
-  display: block;
-  font-size: 13px;
-  color: #64748b;
-  margin-bottom: 6px;
-}
-
-.tba-estimate strong {
-  color: #16a36c;
-  font-size: 22px;
-}
-
-.tba-status {
-  color: #168653;
-  font-size: 14px;
-  font-weight: 700;
-  margin-bottom: 28px;
-}
-
-.tba-event {
-  display: grid;
-  grid-template-columns: 125px 26px 1fr;
-  gap: 14px;
-  min-height: 95px;
-  position: relative;
-}
-
-.tba-date {
-  font-size: 13px;
-  line-height: 1.6;
-  color: #7b8189;
-  text-align: right;
-}
-
-.tba-marker {
-  position: relative;
-  display: flex;
-  justify-content: center;
-}
-
-.tba-marker span {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #18b579;
-  color: white;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  font-size: 16px;
-  font-weight: bold;
-}
-
-.tba-event:not(:last-child) .tba-marker::after {
-  content: "";
-  position: absolute;
-  top: 24px;
-  bottom: 0;
-  width: 2px;
-  background: #dce2e5;
-}
-
-.tba-description {
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.5;
-  padding-bottom: 25px;
-}
-
-#sampleCodes {
-  display: none !important;
-}
-
-@media (max-width: 600px) {
-  .tba-event {
-    grid-template-columns: 85px 24px 1fr;
-    gap: 10px;
-    min-height: 90px;
-  }
-
-  .tba-date {
-    font-size: 11px;
-  }
-
-  .tba-description {
-    font-size: 14px;
-  }
-
-  .tba-estimate strong {
-    font-size: 19px;
-  }
-
-  .tba-heading {
-    font-size: 19px;
-  }
-}
-</style>
 </body>
 </html>
