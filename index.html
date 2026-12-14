@@ -488,7 +488,7 @@
     }
 
     .transport-card.plane::after {
-      content: "Avião";
+      content: "Avión";
     }
 
     .transport-card.ship {
@@ -502,7 +502,7 @@
     }
 
     .transport-card.ship::after {
-      content: "Navio";
+      content: "Barco";
     }
 
     .transport-card.truck {
@@ -518,7 +518,7 @@
     }
 
     .transport-card.truck::after {
-      content: "Caminhão";
+      content: "Camión";
     }
 
     .visual-caption {
@@ -1518,6 +1518,20 @@
         transition-duration: .01ms !important;
       }
     }
+  
+    .demo-timeline {list-style:none;padding:0;margin:24px 0 8px;}
+    .demo-step {display:grid;grid-template-columns:125px 24px minmax(0,1fr);gap:12px;position:relative;min-height:88px;padding-bottom:24px;align-items:start;}
+    .demo-step:not(:last-child)::after {content:"";position:absolute;left:148px;top:22px;bottom:0;width:2px;background:#e1e4e7;}
+    .demo-date {text-align:right;color:#737982;font-size:.86rem;line-height:1.45;}
+    .demo-dot {width:22px;height:22px;border:2px solid #b5bac1;border-radius:50%;background:white;z-index:1;display:grid;place-items:center;color:white;font-size:14px;}
+    .demo-step.done .demo-dot {background:#18ae76;border-color:#18ae76;}
+    .demo-label {color:#737982;font-size:1rem;line-height:1.4;}
+    .demo-step.done .demo-label {color:#202938;font-weight:750;}
+    .demo-notice {font-size:.82rem;color:#52636a;background:#eef5f4;padding:10px 12px;border-radius:8px;}
+    @media(max-width:480px){.demo-step{grid-template-columns:84px 20px minmax(0,1fr);gap:8px;min-height:90px}.demo-step:not(:last-child)::after{left:101px;top:20px}.demo-dot{width:20px;height:20px}.demo-date{font-size:.72rem}.demo-label{font-size:.88rem}}
+    .tracking-field { width: 100%; }
+    .tracking-result { scroll-margin-top: 90px; background:#fff; padding:22px 0 0; }
+    .tracking-result[hidden] {display:none!important;}
   </style>
 </head>
 <body>
@@ -1572,7 +1586,7 @@
         <div class="route-visual" aria-label="Ilustración de la red logística de TBA Express">
           <div class="route-path" aria-hidden="true"></div>
 
-          <div class="transport-card plane" role="img" aria-label="Avião em rota internacional">
+          <div class="transport-card plane" role="img" aria-label="Avión en ruta internacional">
             <svg viewBox="0 0 240 150" aria-hidden="true">
               <defs>
                 <linearGradient id="plane-bg" x1="0" x2="1">
@@ -1589,7 +1603,7 @@
             </svg>
           </div>
 
-          <div class="transport-card ship" role="img" aria-label="Navio carguero cruzando el océano">
+          <div class="transport-card ship" role="img" aria-label="Barco carguero cruzando el océano">
             <svg viewBox="0 0 270 180" aria-hidden="true">
               <defs>
                 <linearGradient id="ship-bg" x1="0" x2="1" y1="0" y2="1">
@@ -1609,7 +1623,7 @@
             </svg>
           </div>
 
-          <div class="transport-card truck" role="img" aria-label="Caminhão de carga em rota terrestre">
+          <div class="transport-card truck" role="img" aria-label="Camión de carga en ruta terrestre">
             <svg viewBox="0 0 360 250" aria-hidden="true">
               <defs>
                 <linearGradient id="truck-bg" x1="0" x2="1">
@@ -1657,7 +1671,7 @@
               <path d="M12 10v6"></path>
               <path d="M12 7.2h.01"></path>
             </svg>
-            <span>Consulta de demostración incluida. Prueba uno de los códigos sugeridos para ver el historial completo.</span>
+            <span>Simulación académica. Consulta con datos ficticios.</span>
           </div>
         </div>
 
@@ -1665,20 +1679,13 @@
           <form class="tracking-form" id="trackingForm">
             <div>
               <label class="field-label" for="trackingCode">Código de seguimiento</label>
-              <input class="tracking-field" id="trackingCode" name="trackingCode" type="text" autocomplete="off" placeholder="Ej.: TBA-2026-001" spellcheck="false" aria-describedby="sampleCodes">
+              <input class="tracking-field" id="trackingCode" name="trackingCode" type="text" autocomplete="off" placeholder="Ingresa tu código de seguimiento" spellcheck="false">
             </div>
             <button class="track-button" type="submit">Rastrear</button>
           </form>
 
-          <div class="sample-codes" id="sampleCodes">
-            <span>Prueba con:</span>
-            <button type="button" data-code="TBA-2026-001">TBA-2026-001</button>
-            <button type="button" data-code="TBA-2026-002">TBA-2026-002</button>
-            <button type="button" data-code="TBA-2026-003">TBA-2026-003</button>
-          </div>
-
           <div class="tracking-error" id="trackingError" role="alert"></div>
-          <div class="tracking-result" id="trackingResult" aria-live="polite"></div>
+          <div class="tracking-result" id="trackingResult" hidden aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -1844,77 +1851,6 @@
     (function () {
       "use strict";
 
-      var shipments = {
-        "TBA-2026-001": {
-          status: "En tránsito internacional",
-          tone: "warning",
-          route: ["Shenzhen, China", "Ciudad de México, México"],
-          progress: "57%",
-          events: [
-            {
-              date: "12 dic 2026<br>10:20",
-              location: "Tránsito internacional",
-              description: "Carga siguiendo por vía marítima hacia el país de destino."
-            },
-            {
-              date: "07 dic 2026<br>09:00",
-              location: "Shenzhen, China",
-              description: "El envío salió del centro logístico y fue asignado a la ruta marítima."
-            },
-            {
-              date: "04 dic 2026<br>16:45",
-              location: "Shenzhen, China",
-              description: "Pedido recibido y preparado para despacho internacional."
-            }
-          ]
-        },
-        "TBA-2026-002": {
-          status: "En distribución local",
-          tone: "info",
-          route: ["Miami, Estados Unidos", "Bogotá, Colombia"],
-          progress: "82%",
-          events: [
-            {
-              date: "13 dic 2026<br>08:35",
-              location: "Bogotá, Colombia",
-              description: "El paquete está en la unidad de distribución de tu ciudad."
-            },
-            {
-              date: "12 dic 2026<br>19:10",
-              location: "Bogotá, Colombia",
-              description: "Envío liberado y recibido en el centro logístico nacional."
-            },
-            {
-              date: "10 dic 2026<br>14:05",
-              location: "Miami, Estados Unidos",
-              description: "Vuelo internacional completado. Envío en proceso de conexión."
-            }
-          ]
-        },
-        "TBA-2026-003": {
-          status: "Entregado",
-          tone: "success",
-          route: ["Madrid, España", "Buenos Aires, Argentina"],
-          progress: "100%",
-          events: [
-            {
-              date: "13 dic 2026<br>11:42",
-              location: "Buenos Aires, Argentina",
-              description: "Entrega confirmada. Gracias por elegir TBA Express."
-            },
-            {
-              date: "13 dic 2026<br>08:16",
-              location: "Buenos Aires, Argentina",
-              description: "El envío salió a reparto con destino a tu dirección."
-            },
-            {
-              date: "11 dic 2026<br>18:30",
-              location: "Buenos Aires, Argentina",
-              description: "Paquete recibido en el centro de distribución local."
-            }
-          ]
-        }
-      };
 
       var trackingForm = document.getElementById("trackingForm");
       var trackingCode = document.getElementById("trackingCode");
@@ -1953,51 +1889,37 @@
         return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17c3-4.5 6.3-6.8 16-9"></path><path d="M15 7h5v5"></path><circle cx="5" cy="17" r="1.4"></circle></svg>';
       }
 
+      var activeCode = "";
       function renderResult(code) {
-        var shipment = shipments[code];
-        if (!shipment) {
-          trackingResult.classList.remove("is-visible");
-          trackingError.textContent = "No encontramos ese código. Prueba con TBA-2026-001, TBA-2026-002 o TBA-2026-003.";
-          trackingError.classList.add("is-visible");
+        activeCode = code;
+        if (code === "TBA268188124437X") {
+          trackingError.classList.remove("is-visible");
+          trackingResult.classList.add("is-visible");
+          trackingResult.hidden = false;
+          trackingResult.style.setProperty("display", "block", "important");
+          var steps = [
+            [10, "Pedido en preparación"],
+            [11, "Pedido recogido"],
+            [17, "El pedido llegó al centro logístico"],
+            [19, "El pedido salió del centro logístico"],
+            [22, "El pedido llegó al centro de distribución"],
+            [24, "Pedido verificado y autorizado para su clasificación"],
+            [26, "Pedido en ruta de entrega a tu dirección"]
+          ];
+          var completed = steps.filter(function(step) { return Date.now() >= new Date(2026, 11, step[0]).getTime(); });
+          var status = completed.length ? completed[completed.length - 1][1] : 'Pendiente de preparación';
+          trackingResult.innerHTML = '<p class="demo-notice">Simulación académica · Datos ficticios. El historial se genera automáticamente según el calendario de la simulación.</p><h3 class="result-title">Seguimiento del pedido</h3><p class="result-code">Código: <strong>' + escapeHtml(code) + '</strong></p><div style="margin:16px 0;padding:14px;border:1px solid #dce8e7;border-radius:12px;background:#f7f8f4"><strong>Estado actual (simulado):</strong> ' + status + '<br><strong>Fecha estimada de entrega (simulada):</strong> 26 de diciembre de 2026</div><ol class="demo-timeline">' + completed.map(function(step, index) {
+            var done = Date.now() >= new Date(2026, 11, step[0], 0, 0, 0).getTime();
+            return '<li class="demo-step' + (done ? ' done' : '') + '"><div class="demo-date">' + step[0] + ' de dic. de 2026,<br>00:00</div><span class="demo-dot" aria-hidden="true">' + (done ? '✓' : '') + '</span><div class="demo-label">' + step[1] + '<span class="result-kicker" style="display:block;margin-top:4px">' + (done ? 'Completado (simulado)' : 'Estimado') + '</span></div></li>';
+          }).join('') + '</ol>';
           return;
         }
-
-        trackingError.classList.remove("is-visible");
-        trackingResult.classList.add("is-visible");
-
-        var eventMarkup = shipment.events.map(function (event) {
-          return '<li class="event-item"><div class="event-date">' + event.date + '</div><div class="event-dot" aria-hidden="true"></div><div><p class="event-location">' + event.location + '</p><p class="event-description">' + event.description + '</p></div></li>';
-        }).join("");
-
-        trackingResult.innerHTML =
-          '<div class="result-topline">' +
-            '<div><p class="result-kicker">Estado actual</p><h3 class="result-title">' + shipment.status + '</h3></div>' +
-            '<span class="status-badge ' + shipment.tone + '">' + shipment.status + '</span>' +
-          '</div>' +
-          '<div class="result-route">' +
-            '<span class="route-node">' + iconMarkup("ship") + '<span>' + shipment.route[0] + '</span></span>' +
-            '<span class="route-arrow" aria-hidden="true">→</span>' +
-            '<span class="route-node">' + iconMarkup("truck") + '<span>' + shipment.route[1] + '</span></span>' +
-          '</div>' +
-          '<div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + shipment.progress.replace("%", "") + '" aria-label="Progreso del envío"><div class="progress-bar" style="width:' + shipment.progress + '"></div></div>' +
-          '<ol class="event-list">' + eventMarkup + '</ol>' +
-          '<div class="result-bottom"><span class="result-code">Código: <strong>' + escapeHtml(code) + '</strong></span><button class="copy-link-button" type="button" id="copyTrackingLink"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M15 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h3"></path></svg>Copiar enlace</button></div>';
-
-        var copyButton = document.getElementById("copyTrackingLink");
-        if (copyButton) {
-          copyButton.addEventListener("click", function () {
-            var shareUrl = window.location.href.split("#")[0] + "?rastrear=" + encodeURIComponent(code) + "#rastrear";
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(shareUrl).then(function () {
-                showToast("Enlace de consulta copiado.");
-              }).catch(function () {
-                showToast("Enlace listo: " + shareUrl);
-              });
-            } else {
-              showToast("Enlace listo: " + shareUrl);
-            }
-          });
-        }
+        trackingResult.classList.remove("is-visible");
+        trackingResult.hidden = true;
+          trackingResult.style.setProperty("display", "none", "important");
+        trackingResult.innerHTML = "";
+        trackingError.textContent = "Código de seguimiento no encontrado.";
+        trackingError.classList.add("is-visible");
       }
 
       function showToast(message) {
@@ -2013,7 +1935,11 @@
         var normalized = normalizeCode(code || "");
         trackingCode.value = normalized;
         if (!normalized) {
+          activeCode = "";
           trackingResult.classList.remove("is-visible");
+        trackingResult.hidden = true;
+          trackingResult.style.setProperty("display", "none", "important");
+          trackingResult.innerHTML = "";
           trackingError.textContent = "Escribe un código de seguimiento para consultar tu envío.";
           trackingError.classList.add("is-visible");
           trackingCode.focus();
@@ -2021,9 +1947,10 @@
         }
 
         renderResult(normalized);
-        var newUrl = window.location.pathname + "?rastrear=" + encodeURIComponent(normalized) + "#rastrear";
-        window.history.replaceState({}, "", newUrl);
-        window.location.hash = "rastrear";
+        
+        if (normalized === "TBA268188124437X") {
+          /* Resultado permanece debajo del formulario. */
+        }
       }
 
       trackingForm.addEventListener("submit", function (event) {
@@ -2031,11 +1958,6 @@
         track(trackingCode.value);
       });
 
-      document.querySelectorAll("[data-code]").forEach(function (button) {
-        button.addEventListener("click", function () {
-          track(button.getAttribute("data-code"));
-        });
-      });
 
       document.querySelectorAll(".main-nav a").forEach(function (link) {
         link.addEventListener("click", function () {
@@ -2051,6 +1973,7 @@
         document.body.classList.toggle("menu-open", isOpen);
       });
 
+      window.setInterval(function () { if (activeCode === "TBA268188124437X") renderResult(activeCode); }, 30000);
       var params = new URLSearchParams(window.location.search);
       var initialCode = params.get("rastrear") || params.get("tracking");
       if (initialCode) {
