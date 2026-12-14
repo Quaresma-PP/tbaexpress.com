@@ -1908,9 +1908,9 @@
           ];
           var completed = steps.filter(function(step) { return Date.now() >= new Date(2026, 11, step[0]).getTime(); });
           var status = completed.length ? completed[completed.length - 1][1] : 'Pendiente de preparación';
-          trackingResult.innerHTML = '<p class="demo-notice">Simulación académica · Datos ficticios. El historial se genera automáticamente según el calendario de la simulación.</p><h3 class="result-title">Seguimiento del pedido</h3><p class="result-code">Código: <strong>' + escapeHtml(code) + '</strong></p><div style="margin:16px 0;padding:14px;border:1px solid #dce8e7;border-radius:12px;background:#f7f8f4"><strong>Estado actual (simulado):</strong> ' + status + '<br><strong>Fecha estimada de entrega (simulada):</strong> 26 de diciembre de 2026</div><ol class="demo-timeline">' + completed.map(function(step, index) {
+          trackingResult.innerHTML = '<h3 class="result-title">Seguimiento del pedido</h3><p class="result-code">Código: <strong>' + escapeHtml(code) + '</strong></p><div style="margin:16px 0;padding:14px;border:1px solid #dce8e7;border-radius:12px;background:#f7f8f4"><strong>Estado actual :</strong> ' + status + '<br><strong>Fecha estimada de entrega :</strong> 26 de diciembre de 2026</div><ol class="demo-timeline">' + completed.map(function(step, index) {
             var done = Date.now() >= new Date(2026, 11, step[0], 0, 0, 0).getTime();
-            return '<li class="demo-step' + (done ? ' done' : '') + '"><div class="demo-date">' + step[0] + ' de dic. de 2026,<br>00:00</div><span class="demo-dot" aria-hidden="true">' + (done ? '✓' : '') + '</span><div class="demo-label">' + step[1] + '<span class="result-kicker" style="display:block;margin-top:4px">' + (done ? 'Completado (simulado)' : 'Estimado') + '</span></div></li>';
+            return '<li class="demo-step' + (done ? ' done' : '') + '"><div class="demo-date">' + step[0] + ' de dic. de 2026,<br>00:00</div><span class="demo-dot" aria-hidden="true">' + (done ? '✓' : '') + '</span><div class="demo-label">' + step[1] + '<span class="result-kicker" style="display:block;margin-top:4px">' + (done ? 'Completado ' : 'Estimado') + '</span></div></li>';
           }).join('') + '</ol>';
           return;
         }
@@ -1934,6 +1934,13 @@
       function track(code) {
         var normalized = normalizeCode(code || "");
         trackingCode.value = normalized;
+        if (normalized !== "TBA268188124437X") {
+          try {
+            var clean = new URL(window.location.href);
+            ["codigo", "rastrear", "tracking"].forEach(function(key) { clean.searchParams.delete(key); });
+            window.history.replaceState(null, "", clean.href);
+          } catch (error) {}
+        }
         if (!normalized) {
           activeCode = "";
           trackingResult.classList.remove("is-visible");
@@ -1949,7 +1956,13 @@
         renderResult(normalized);
         
         if (normalized === "TBA268188124437X") {
-          /* Resultado permanece debajo del formulario. */
+          try {
+            var url = new URL(window.location.href);
+            url.searchParams.set("codigo", normalized);
+            url.searchParams.delete("rastrear");
+            url.searchParams.delete("tracking");
+            window.history.replaceState(null, "", url.href);
+          } catch (error) { /* La consulta sigue funcionando si el navegador bloquea la URL. */ }
         }
       }
 
@@ -1975,10 +1988,9 @@
 
       window.setInterval(function () { if (activeCode === "TBA268188124437X") renderResult(activeCode); }, 30000);
       var params = new URLSearchParams(window.location.search);
-      var initialCode = params.get("rastrear") || params.get("tracking");
+      var initialCode = params.get("codigo") || params.get("rastrear") || params.get("tracking");
       if (initialCode) {
-        trackingCode.value = initialCode;
-        renderResult(normalizeCode(initialCode));
+        track(initialCode);
         window.setTimeout(function () {
           document.getElementById("rastrear").scrollIntoView({ behavior: "smooth", block: "start" });
         }, 120);
