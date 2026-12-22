@@ -1961,7 +1961,7 @@
             ? completed[completed.length - 1][1]
             : 'Pendiente de preparación';
 
-          trackingResult.innerHTML = '<h3 class="result-title">Seguimiento del pedido</h3><p class="result-kicker">Simulación académica · Datos ficticios</p><p class="result-code">Código: <strong>' + escapeHtml(code) + '</strong></p><div style="margin:16px 0;padding:14px;border:1px solid #dce8e7;border-radius:12px;background:#f7f8f4"><strong>Estado actual :</strong> ' + status + '<br></div><ol class="demo-timeline">' + completed.map(function(step, index) {
+          trackingResult.innerHTML = '<h3 class="result-title">Seguimiento del pedido</h3><p class="result-code">Código: <strong>' + escapeHtml(code) + '</strong></p><div style="margin:16px 0;padding:14px;border:1px solid #dce8e7;border-radius:12px;background:#f7f8f4"><strong>Estado actual :</strong> ' + status + '<br></div><ol class="demo-timeline">' + completed.map(function(step, index) {
 
             var done = Date.now() >= new Date(2026, 11, step[0], 0, 0, 0).getTime();
 
