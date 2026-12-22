@@ -1847,7 +1847,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
- <script>
+<script>
     (function () {
       "use strict";
 
@@ -1882,7 +1882,11 @@
         "TBA268139285647X": 13,
         "TBA268135846291X": 13,
         "TBA268138627493X": 13,
-        "TBA268134963728X": 13
+        "TBA268134963728X": 13,
+        "TBA268224837591X": 22,
+        "TBA268229563814X": 22,
+        "TBA268226791385X": 22,
+        "TBA268228495736X": 22
       };
 
       function codigoValido(code) {
@@ -1961,7 +1965,7 @@
 
             var done = Date.now() >= new Date(2026, 11, step[0], 0, 0, 0).getTime();
 
-            return '<li class="demo-step' + (done ? ' done' : '') + '"><div class="demo-date">' + step[0] + ' de dic. de 2026,<br>00:00</div><span class="demo-dot" aria-hidden="true">' + (done ? '✓' : '') + '</span><div class="demo-label">' + step[1] + '<span class="result-kicker" style="display:block;margin-top:4px">' + (done ? 'Completado ' : 'Estimado') + '</span></div></li>';
+            return '<li class="demo-step' + (done ? ' done' : '') + '"><div class="demo-date"></div><span class="demo-dot" aria-hidden="true">' + (done ? '✓' : '') + '</span><div class="demo-label">' + step[1] + '<span class="result-kicker" style="display:block;margin-top:4px">' + (done ? 'Completado ' : 'Estimado') + '</span></div></li>';
 
           }).join('') + '</ol>';
 
